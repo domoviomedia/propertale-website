@@ -63,12 +63,17 @@ def picture(name, alt, sizes="100vw", eager=False):
             f'alt="{escape(alt)}" {load}>')
 
 
+BOGEN = ('<svg class="bogen" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="bogenpfad" '
+         'd="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs><text><textPath href="#bogenpfad" '
+         'textLength="930" lengthAdjust="spacing">REAL ESTATE STORIES · PROPERTALE · REAL ESTATE STORIES · PROPERTALE ·</textPath></text></svg>')
+
+
 def fill(text):
     text = re.sub(r"\{\{img:([^|}]+)\|([^|}]+)(?:\|([^}]+))?\}\}",
                   lambda m: picture(m[1], m[2], m[3] or "100vw"), text)
     text = re.sub(r"\{\{hero:([^|}]+)\|([^}]+)\}\}", lambda m: picture(m[1], m[2], eager=True), text)
     text = re.sub(r"\{\{preise:([^}]+)\}\}", lambda m: price_table(m[1]), text)
-    for key, value in {"mail": MAIL, "tel": TEL, "tel_link": TEL_LINK, "site": SITE, "instagram": INSTAGRAM}.items():
+    for key, value in {"mail": MAIL, "tel": TEL, "tel_link": TEL_LINK, "site": SITE, "instagram": INSTAGRAM, "bogen": BOGEN}.items():
         text = text.replace("{{" + key + "}}", value)
     if "{{" in text:
         raise SystemExit("Unbekannter Platzhalter: " + text[text.index("{{"):][:40])
@@ -256,7 +261,7 @@ def page(meta, body):
 <meta name="author" content="Fatih Gökce, Propertale">
 <meta name="geo.region" content="DE-HE">
 <meta name="geo.placename" content="Groß-Umstadt">
-<meta name="theme-color" content="#f3efe6">
+<meta name="theme-color" content="#16150f">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
@@ -274,13 +279,14 @@ def page(meta, body):
 {body}
 </main>
 <footer class="fuss">
-  <div class="fuss-gross"><p>Immobilien sichtbar machen.</p><a class="knopf hell" href="/kontakt/">Shooting anfragen</a></div>
+  <div class="fuss-gross"><div><span class="etikett">Real Estate Stories</span><p>Immobilien sichtbar machen.</p></div><a class="knopf" href="/kontakt/">Shooting anfragen</a>{BOGEN}</div>
   <div class="fuss-spalten">
     <div><a class="marke" href="/" aria-label="Propertale, Startseite">{WORDMARK}</a><p>Immobilienfotografie<br>Rhein-Main-Gebiet</p></div>
     <div><a href="mailto:{MAIL}">{MAIL}</a><br><a href="tel:{TEL_LINK}">{TEL}</a><br><a href="{INSTAGRAM}" rel="noopener">Instagram @propertale.media</a></div>
     <div><a href="/immobilienfotograf-rhein-main/">Region</a><br><a href="/haeufige-fragen/">Häufige Fragen</a></div>
     <div><a href="/impressum/">Impressum</a><br><a href="/datenschutz/">Datenschutz</a><br><a href="/widerruf/">Widerruf</a></div>
   </div>
+  <div class="fuss-unten"><span class="lab">© 2026 Propertale</span><span class="lab">Rhein-Main · Real Estate Stories &amp; Visuals</span></div>
 </footer>
 <script src="/assets/js/main.js" defer></script>
 </body>

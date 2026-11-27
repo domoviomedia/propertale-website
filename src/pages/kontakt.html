@@ -1,10 +1,25 @@
 {"path":"/kontakt/","crumb":"Kontakt","title":"Kontakt und Anfrage | Propertale","description":"Shooting für Ihre Immobilie anfragen: per Formular, E-Mail, Telefon oder Instagram. Propertale, Immobilienfotografie im Rhein-Main-Gebiet."}
 <section class="seitenkopf">
   <h1><span class="etikett">Immobilien-Shooting anfragen</span>Welche Immobilie zeigen wir als Nächstes?</h1>
-  <p class="anlauf"><a href="mailto:{{mail}}">{{mail}}</a><br><a href="tel:{{tel_link}}">{{tel}}</a></p>
+  {{bogen}}
 </section>
-<section class="block" id="formular">
-  <p id="fehler" class="fehler" role="alert" hidden>Bitte füllen Sie Name, E-Mail und Nachricht aus.</p>
+<section class="block" id="formular" style="padding-top:20px">
+  <div class="kontakt-raster">
+    <div>
+      <span class="etikett">// Direkt</span>
+      <div class="kontaktwege">
+        <a href="mailto:{{mail}}">{{mail}}<span>E-Mail</span></a>
+        <a href="tel:{{tel_link}}">{{tel}}<span>Telefon</span></a>
+        <a href="{{instagram}}" rel="noopener">@propertale.media<span>Instagram</span></a>
+      </div>
+      <div class="blasen" style="margin-top:50px">
+        <div class="blase f">Was soll in die Anfrage?</div>
+        <div class="blase a">Immobilie, Ort, Wohnfläche und Wunschtermin. Sie bekommen ein Angebot.</div>
+      </div>
+    </div>
+    <div class="notiz" style="max-width:none">
+      <div class="hd"><span>Anfrage</span><span>Unverbindlich</span></div>
+      <p id="fehler" class="fehler" role="alert" hidden>Bitte füllen Sie Name, E-Mail und Nachricht aus.</p>
   <form class="formular" action="/kontakt.php" method="post">
     <label>Name *<input name="name" required maxlength="200" autocomplete="name"></label>
     <label>Firma<input name="firma" maxlength="200" autocomplete="organization"></label>
@@ -17,4 +32,6 @@
     <p class="klein breit">Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>. Das Formular ist eine unverbindliche Anfrage. Für Verbraucher gilt die <a href="/widerruf/">Widerrufsbelehrung</a>.</p>
     <button class="knopf breit" type="submit">Anfrage senden</button>
   </form>
+    </div>
+  </div>
 </section>
