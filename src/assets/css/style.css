@@ -215,6 +215,10 @@ p { margin: 0 0 1em; }
 .homestaging-gross { margin: 0 0 clamp(40px, 5vw, 60px); }
 .homestaging-gross img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .homestaging-gross figcaption { margin-top: 10px; }
+.teaser-raster { display: grid; gap: 40px; align-items: center; }
+.teaser-raster figure { margin: 0; }
+.teaser-raster img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.teaser-raster figcaption { margin-top: 10px; }
 .homestaging-paar { display: grid; gap: 22px; }
 .homestaging-paar figure { margin: 0; }
 .homestaging-paar img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -250,6 +254,7 @@ p { margin: 0 0 1em; }
   .riesenblock { grid-template-columns: auto 1fr; gap: 60px; }
   .regionen { grid-template-columns: 1fr 1fr; }
   .homestaging-paar { grid-template-columns: 1fr 1fr; }
+  .teaser-raster { grid-template-columns: 1fr 1.4fr; gap: 70px; }
   .seitenkopf { grid-template-columns: 1fr auto; }
   .formular { grid-template-columns: 1fr 1fr; gap: 30px 40px; }
   .formular .breit { grid-column: 1 / -1; }
