@@ -27,3 +27,8 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     beobachter.observe(b);
   });
 }
+
+document.querySelectorAll(".vergleich input").forEach((regler) => {
+  const bild = regler.closest(".vergleich");
+  regler.addEventListener("input", () => bild.style.setProperty("--pos", regler.value + "%"));
+});

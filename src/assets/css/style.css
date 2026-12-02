@@ -211,6 +211,21 @@ p { margin: 0 0 1em; }
 .fuss .marke { margin-bottom: 14px; }
 .fuss-unten { display: flex; justify-content: space-between; padding: 22px var(--rand); border-top: 1px solid var(--linie); }
 
+/* Homestaging: Vorher-Nachher-Regler und Beispiele */
+.vergleich { position: relative; margin: 0 0 clamp(50px, 6vw, 80px); }
+.vergleich img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.vergleich .nachher { position: absolute; inset: 0 0 auto 0; clip-path: inset(0 0 0 var(--pos)); }
+.vergleich .nachher::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--papier); box-shadow: 0 0 12px rgba(0,0,0,.35); }
+.vergleich input { position: absolute; inset: 0 0 auto 0; width: 100%; aspect-ratio: 3 / 2; height: auto; margin: 0; opacity: 0; cursor: ew-resize; }
+.vergleich input:focus-visible { opacity: 1; outline: 2px solid var(--ziegel); outline-offset: 3px; background: transparent; }
+.marke-v, .marke-n { position: absolute; top: 14px; padding: 7px 12px; background: rgba(22,21,15,.86); color: var(--papier); font: 400 .72rem/1.2 var(--etikett); letter-spacing: .22em; text-transform: uppercase; pointer-events: none; }
+.marke-v { left: 14px; }
+.marke-n { right: 14px; }
+.vergleich figcaption { margin-top: 12px; }
+.homestaging-paar { display: grid; gap: 22px; }
+.homestaging-paar figure { margin: 0; position: relative; }
+.homestaging-paar img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.homestaging-paar figcaption { margin-top: 10px; }
 
 @media (max-width: 799px) {
   .held { padding-top: 140px; }
@@ -218,6 +233,9 @@ p { margin: 0 0 1em; }
   .fuss-unten { flex-direction: column; gap: 8px; }
   .projekt .gross { margin-bottom: 44px; }
   .seitenkopf .bogen { width: 120px; height: 120px; justify-self: start; }
+  .marke-v, .marke-n { top: 8px; padding: 5px 8px; font-size: .62rem; letter-spacing: .16em; }
+  .marke-v { left: 8px; }
+  .marke-n { right: 8px; }
 }
 
 @media (min-width: 800px) {
@@ -241,6 +259,7 @@ p { margin: 0 0 1em; }
   .projekt.links .klein-bild { grid-column: 1; }
   .riesenblock { grid-template-columns: auto 1fr; gap: 60px; }
   .regionen { grid-template-columns: 1fr 1fr; }
+  .homestaging-paar { grid-template-columns: 1fr 1fr; }
   .seitenkopf { grid-template-columns: 1fr auto; }
   .formular { grid-template-columns: 1fr 1fr; gap: 30px 40px; }
   .formular .breit { grid-column: 1 / -1; }
