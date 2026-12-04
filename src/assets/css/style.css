@@ -215,6 +215,31 @@ p { margin: 0 0 1em; }
 .homestaging-gross { margin: 0 0 clamp(40px, 5vw, 60px); }
 .homestaging-gross img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .homestaging-gross figcaption { margin-top: 10px; }
+/* Preiskarten: Fotografie und Vermarktungspakete */
+.paketkarten { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; gap: 28px; }
+.paketkarten > li { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 34px 30px 32px; background: var(--papier); color: var(--tinte); box-shadow: 0 30px 70px rgba(0,0,0,.3); }
+.papier .paketkarten > li { background: #fbf9f4; box-shadow: none; border: 1px solid rgba(22,21,15,.16); }
+.paketkarten h3 { font-size: 1.9rem; font-weight: 300; }
+.paketkarten .zusatz { margin: 0; color: rgba(22,21,15,.65); }
+.paketkarten .preis { display: block; font: 200 clamp(2.6rem, 4vw, 3.4rem)/1 var(--anzeige); letter-spacing: -.035em; padding-bottom: 20px; border-bottom: 1px solid rgba(22,21,15,.2); }
+.paketkarten .merkmale { flex: 1; align-content: start; margin: 6px 0 14px; }
+.paketkarten .knopf { align-self: flex-start; background: var(--tinte); color: var(--papier); border-color: var(--tinte); }
+.paketkarten .knopf:hover { background: var(--ziegel); border-color: var(--ziegel); color: var(--papier); }
+.paketkarten > li.empfohlen { background: var(--ziegel); color: var(--papier); }
+.paketkarten > li.empfohlen .zusatz { color: rgba(243,239,230,.85); }
+.paketkarten > li.empfohlen .preis { border-color: rgba(243,239,230,.35); }
+.paketkarten > li.empfohlen .merkmale li::before { color: var(--papier); }
+.paketkarten > li.empfohlen .knopf { background: var(--papier); color: var(--tinte); border-color: var(--papier); }
+.paketkarten > li.empfohlen .knopf:hover { background: var(--tinte); color: var(--papier); border-color: var(--tinte); }
+.abzeichen { position: absolute; top: -14px; left: 30px; padding: 8px 14px; background: var(--tinte); color: var(--papier); font: 400 .7rem/1 var(--etikett); letter-spacing: .22em; text-transform: uppercase; }
+.pakete .paketkarten > li { padding: 40px 32px 36px; }
+.pakete .abzeichen { background: var(--papier); color: var(--tinte); }
+.merkmale { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.merkmale li { position: relative; padding-left: 26px; line-height: 1.45; }
+.merkmale li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--ziegel); font-weight: 600; }
+.merkmale.gross { gap: 16px; font-size: 1.15rem; }
+.beratung { display: grid; gap: 22px; align-items: center; padding: 30px; border: 1px solid var(--linie); }
+.beratung p { margin: 0; font-size: 1.15rem; max-width: 40em; }
 .teaser-raster { display: grid; gap: 40px; align-items: center; }
 .teaser-raster figure { margin: 0; }
 .teaser-raster img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -271,6 +296,9 @@ p { margin: 0 0 1em; }
   .regionen { grid-template-columns: 1fr 1fr; }
   .homestaging-paar { grid-template-columns: 1fr 1fr; }
   .teaser-raster { grid-template-columns: 1fr 1.4fr; gap: 70px; }
+  .paketkarten { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .pakete .paketkarten > li.empfohlen { transform: translateY(-14px); box-shadow: 0 40px 90px rgba(0,0,0,.45); }
+  .beratung { grid-template-columns: 1fr auto; padding: 34px 40px; }
   .seitenkopf { grid-template-columns: 1fr auto; }
   .formular { grid-template-columns: 1fr 1fr; gap: 30px 40px; }
   .formular .breit { grid-column: 1 / -1; }

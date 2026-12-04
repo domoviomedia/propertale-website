@@ -6,6 +6,15 @@ knopf.addEventListener("click", () => {
   knopf.textContent = offen ? "Schließen" : "Menü";
 });
 
+// Anfrageknöpfe der Preiskarten wählen das passende Interesse im Formular vor.
+const wunsch = new URLSearchParams(location.search);
+const auswahl = document.querySelector('select[name="leistung"]');
+if (auswahl) {
+  const ziel = wunsch.get("anliegen") === "makler" ? "Makler-Konditionen" : wunsch.get("paket");
+  const option = ziel && [...auswahl.options].find((o) => o.text === ziel || o.text.endsWith(" " + ziel));
+  if (option) auswahl.value = option.value;
+}
+
 const fehler = new URLSearchParams(location.search).get("fehler");
 const hinweis = document.getElementById("fehler");
 if (fehler && hinweis) {
@@ -18,7 +27,7 @@ if (fehler && hinweis) {
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.documentElement.classList.add("anim");
   const text = [".seitenkopf h1", ".held-text > *", ".kopfzeile", "h2", ".anlauf", ".zahlen > div", ".karte",
-    ".preise li", ".notiz", ".schritte li", ".regionen > div", ".riese", ".blase", ".projekt figure",
+    ".preise li", ".paketkarten > li", ".beratung", ".merkmale li", ".notiz", ".schritte li", ".regionen > div", ".riese", ".blase", ".projekt figure",
     ".fuss-gross > *", ".formular label", ".zweispaltig > p", ".liste li"];
   const bilder = [".held-quadrat img", ".teaser-raster figure", ".homestaging-gross", ".homestaging-paar figure"];
   const gewaehlt = new Set();

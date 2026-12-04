@@ -13,6 +13,7 @@ import json
 import pathlib
 import re
 import shutil
+from urllib.parse import quote
 import subprocess
 from html import escape
 
@@ -48,12 +49,29 @@ def price_label(entry):
 def price_table(group):
     rows = []
     for entry in (e for e in PRICES if e["group"] == group):
-        title = entry["title"].split(" – ", 1)[-1] if group != "Zusatzleistungen" else entry["title"]
+        title = entry["title"]
         text = f'<span>{escape(entry["text"])}</span>' if entry["text"] else ""
         rows.append(f'<li><div><strong>{escape(title)}</strong>{text}</div><b>{price_label(entry)}</b></li>')
     if not rows:
         raise SystemExit(f"Keine Preise für Gruppe {group}")
     return '<ul class="preise">' + "".join(rows) + "</ul>"
+
+
+def paket_karten(group):
+    """Preiskarten mit Leistungsliste und Anfrageknopf, das empfohlene Paket hervorgehoben."""
+    karten = []
+    for e in (e for e in PRICES if e["group"] == group):
+        name = escape(e["title"])
+        abzeichen = '<span class="abzeichen">Empfehlung</span>' if e.get("empfohlen") else ""
+        merkmale = "".join(f"<li>{escape(m)}</li>" for m in e.get("features", []))
+        karten.append(
+            f'<li class="{"empfohlen" if e.get("empfohlen") else ""}">{abzeichen}<h3>{name}</h3>'
+            f'<p class="zusatz">{escape(e["text"])}</p><b class="preis">{price_label(e)}</b>'
+            f'<ul class="merkmale">{merkmale}</ul>'
+            f'<a class="knopf" href="/kontakt/?paket={quote(e["title"])}#formular">{name} anfragen</a></li>')
+    if not karten:
+        raise SystemExit(f"Keine Pakete für Gruppe {group}")
+    return '<ul class="paketkarten">' + "".join(karten) + "</ul>"
 
 
 def picture(name, alt, sizes="100vw", eager=False):
@@ -73,6 +91,7 @@ def fill(text):
                   lambda m: picture(m[1], m[2], m[3] or "100vw"), text)
     text = re.sub(r"\{\{hero:([^|}]+)\|([^}]+)\}\}", lambda m: picture(m[1], m[2], eager=True), text)
     text = re.sub(r"\{\{preise:([^}]+)\}\}", lambda m: price_table(m[1]), text)
+    text = re.sub(r"\{\{pakete:([^}]+)\}\}", lambda m: paket_karten(m[1]), text)
     for key, value in {"mail": MAIL, "tel": TEL, "tel_link": TEL_LINK, "site": SITE, "instagram": INSTAGRAM, "bogen": BOGEN}.items():
         text = text.replace("{{" + key + "}}", value)
     if "{{" in text:
@@ -102,7 +121,7 @@ def offer(entry):
     spec = {"@type": "PriceSpecification", "priceCurrency": "EUR"}
     spec["minPrice" if entry["from"] else "price"] = entry["price"]
     return {"@type": "Offer", "priceSpecification": spec,
-            "itemOffered": {"@type": "Service", "name": entry["title"], "description": entry["text"] or entry["title"]}}
+            "itemOffered": {"@type": "Service", "name": entry["title"], "description": "; ".join(entry.get("features", [])) or entry["text"] or entry["title"]}}
 
 
 # Die Adresse steht im Impressum; hier nur der Ort, wie im Google-Profil (Dienstleister ohne Ladengeschäft).
@@ -119,7 +138,7 @@ BUSINESS = {
     "telephone": TEL_LINK,
     "image": f"{SITE}/assets/img/{HERO}-1600.jpg",
     "logo": SITE + "/assets/img/logo-512.png",
-    "priceRange": "200 € bis 1.200 €",
+    "priceRange": "ab 219 €",
     "currenciesAccepted": "EUR",
     "paymentAccepted": "Überweisung",
     "address": {"@type": "PostalAddress", "postalCode": "64823", "addressLocality": "Groß-Umstadt",
