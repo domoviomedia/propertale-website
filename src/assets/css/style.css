@@ -224,6 +224,22 @@ p { margin: 0 0 1em; }
 .homestaging-paar img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .homestaging-paar figcaption { margin-top: 10px; }
 
+/* Bewegung: nur aktiv, wenn das Skript die Klasse „anim“ setzt */
+.anim .auftritt { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1) var(--verz, 0s), transform .9s cubic-bezier(.2,.7,.2,1) var(--verz, 0s); }
+.anim .auftritt.da { opacity: 1; transform: none; }
+.anim .bildauftritt { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.7,0,.2,1) var(--verz, 0s); }
+.anim .bildauftritt.da { clip-path: inset(0 0 0 0); }
+.anim .bildauftritt img, .anim img.bildauftritt { transform: scale(1.08); transition: transform 1.8s cubic-bezier(.2,.7,.2,1) var(--verz, 0s), clip-path 1.2s cubic-bezier(.7,0,.2,1) var(--verz, 0s); }
+.anim .bildauftritt.da img, .anim img.bildauftritt.da { transform: none; }
+.karte .bild { overflow: hidden; }
+.karte .bild img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.karte:hover .bild img { transform: scale(1.05); }
+.knopf::after { display: inline-block; transition: transform .25s; }
+.knopf:hover::after { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .karte:hover .bild img, .knopf:hover::after { transform: none; }
+}
+
 @media (max-width: 799px) {
   .held { padding-top: 140px; }
   .fuss-gross .bogen { display: none; }

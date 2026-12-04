@@ -13,17 +13,54 @@ if (fehler && hinweis) {
   if (fehler === "2") hinweis.textContent = "Die Nachricht konnte gerade nicht versendet werden. Bitte schreiben Sie direkt per E-Mail.";
 }
 
+// Bewegung: Inhalte gleiten beim Scrollen herein, Fotos öffnen sich von oben,
+// Zahlen zählen hoch. Ohne Skript oder bei „Bewegung reduzieren“ bleibt alles statisch.
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("anim");
+  const text = [".seitenkopf h1", ".held-text > *", ".kopfzeile", "h2", ".anlauf", ".zahlen > div", ".karte",
+    ".preise li", ".notiz", ".schritte li", ".regionen > div", ".riese", ".blase", ".projekt figure",
+    ".fuss-gross > *", ".formular label", ".zweispaltig > p", ".liste li"];
+  const bilder = [".held-quadrat img", ".teaser-raster figure", ".homestaging-gross", ".homestaging-paar figure"];
+  const gewaehlt = new Set();
+  const markiere = (auswahl, klasse) => auswahl.forEach((sel) => document.querySelectorAll(sel).forEach((el) => {
+    if (gewaehlt.has(el) || el.matches(".bogen")) return;
+    for (let p = el.parentElement; p; p = p.parentElement) if (gewaehlt.has(p)) return;
+    gewaehlt.add(el);
+    el.classList.add(klasse);
+  }));
+  markiere(bilder, "bildauftritt");
+  markiere(text, "auftritt");
+  // Geschwister nacheinander erscheinen lassen.
+  gewaehlt.forEach((el) => {
+    const nachbarn = [...el.parentElement.children].filter((k) => gewaehlt.has(k));
+    el.style.setProperty("--verz", Math.min(nachbarn.indexOf(el) * 0.09, 0.45) + "s");
+  });
+
+  const zaehle = (b) => {
+    const m = b.textContent.match(/^(\d+)(.*)$/s);
+    if (!m) return;
+    const ziel = Number(m[1]), rest = m[2], start = performance.now(), dauer = 1100;
+    const schritt = (t) => {
+      const f = Math.min((t - start) / dauer, 1);
+      b.textContent = Math.round(ziel * (1 - Math.pow(1 - f, 3))) + rest;
+      if (f < 1) requestAnimationFrame(schritt);
+    };
+    requestAnimationFrame(schritt);
+  };
+
   const beobachter = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) {
-      if (e.isIntersecting) {
-        e.target.classList.add("da");
-        beobachter.unobserve(e.target);
-      }
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("da");
+      e.target.querySelectorAll(".zahlen b").forEach(zaehle);
+      if (e.target.matches(".zahlen > div")) e.target.querySelectorAll("b").forEach(zaehle);
+      beobachter.unobserve(e.target);
     }
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".bild").forEach((b) => {
-    b.classList.add("wartet");
-    beobachter.observe(b);
-  });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  // Was am Seitenende nie weit genug ins Bild kommt, erscheint spätestens unten.
+  addEventListener("scroll", () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+      gewaehlt.forEach((el) => el.classList.add("da"));
+  }, { passive: true });
+  gewaehlt.forEach((el) => beobachter.observe(el));
 }
