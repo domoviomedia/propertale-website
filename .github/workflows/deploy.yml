@@ -30,6 +30,7 @@ jobs:
       - name: Per SFTP abgleichen
         # --delete entfernt alles im Zielordner, was nicht zur Seite gehört.
         # STRATO_SFTP_PATH muss deshalb ein eigener Ordner nur für diese Seite sein.
+        # Ausnahme: galerie/ (Kundengalerien aus Propertale Studio) wird nie angefasst.
         run: |
           test -n "$SFTP_PATH" && test "$SFTP_PATH" != "/"
           # Nur den Servernamen behalten, falls das Secret mehr enthält (Leerzeichen, sftp://, Benutzer@, :22).
@@ -45,5 +46,5 @@ jobs:
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             cls -1 / > /dev/null;
-            mirror --reverse --delete --verbose --only-newer $PROBE public/ $SFTP_PATH;
+            mirror --reverse --delete --verbose --only-newer --exclude ^galerie/ $PROBE public/ $SFTP_PATH;
             bye"
