@@ -43,7 +43,7 @@ p { margin: 0 0 1em; }
 #nav.offen { display: flex; }
 #nav a { padding: 12px 0; text-decoration: none; font: 400 .8rem var(--etikett); letter-spacing: .3em; text-transform: uppercase; color: var(--leise); }
 #nav a[aria-current] { color: var(--papier); }
-#nav a.anfrage { color: var(--tinte); }
+#nav a.anfrage { align-self: flex-start; margin-top: 10px; padding: 12px 24px; background: var(--papier); color: var(--tinte); border-radius: 999px; }
 
 /* Knöpfe als Pillen */
 .knopf { display: inline-flex; align-items: center; justify-content: center; gap: .8em; min-height: 56px; padding: 0 32px; background: var(--papier); color: var(--tinte); border: 1px solid var(--papier); border-radius: 999px; text-decoration: none; font: 600 1rem var(--anzeige); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
@@ -277,7 +277,7 @@ p { margin: 0 0 1em; }
   .menue { display: none; }
   #nav { display: flex; flex-basis: auto; flex-direction: row; align-items: center; gap: 34px; padding: 0; }
   #nav a { padding: 0; }
-  #nav a.anfrage { background: var(--papier); color: var(--tinte); border-radius: 999px; padding: 12px 24px; }
+  #nav a.anfrage { margin-top: 0; background: var(--papier); color: var(--tinte); border-radius: 999px; padding: 12px 24px; }
   .held { grid-template-columns: 1.05fr .95fr; padding-top: 150px; padding-bottom: 90px; gap: 80px; }
   .held-quadrat { order: 2; }
   .zahlen { grid-template-columns: repeat(3, 1fr); }
