@@ -31,6 +31,9 @@ PRICES = json.loads((SRC / "preise.json").read_text("utf-8"))
 # Neue Fassung, neue Adresse: Browser laden geänderte Formatierung sofort.
 CSS_VERSION = hashlib.sha256((SRC / "assets/css/style.css").read_bytes()).hexdigest()[:8]
 JS_VERSION = hashlib.sha256((SRC / "assets/js/main.js").read_bytes()).hexdigest()[:8]
+# Seiten mit gestaffeltem Scroll-Aufbau (inszenierung.js) und ihre Klasse für seitenbezogene Gestaltung
+INSZENIERT = {"/": "start", "/referenzen/": "referenzen", "/leistungen/": "leistungen", "/ablauf/": "ablauf",
+              "/immobilienfotograf-rhein-main/": "region"}
 INSZENIERUNG_VERSION = hashlib.sha256((SRC / "assets/js/inszenierung.js").read_bytes()).hexdigest()[:8]
 
 
@@ -260,9 +263,10 @@ def page(meta, body):
                f'imagesrcset="/assets/img/{HERO}-800.jpg 800w, /assets/img/{HERO}-1600.jpg 1600w">') if path == "/" else ""
     canonical = f'<link rel="canonical" href="{SITE}{path}">' if not meta.get("noindex") else ""
     # Startseite: eigener Scroll-Aufbau statt der normalen Einblendung
-    body_klasse = ' class="start"' if path == "/" else ""
+    seite = INSZENIERT.get(path)
+    body_klasse = f' class="inszeniert {seite}"' if seite else ""
     inszenierung = (f'<script src="/assets/js/inszenierung.js?v={INSZENIERUNG_VERSION}" defer></script>\n'
-                    if path == "/" else "")
+                    if seite else "")
     return f"""<!doctype html>
 <html lang="de">
 <head>

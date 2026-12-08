@@ -23,8 +23,8 @@ if (fehler && hinweis) {
 }
 
 // Bewegung: Inhalte gleiten beim Scrollen herein, Fotos öffnen sich von oben,
-// Zahlen zählen hoch. Ohne Skript oder bei „Bewegung reduzieren“ bleibt alles statisch.
-if (!document.body.classList.contains("start") && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+// Zahlen zählen hoch. Seiten mit Klasse „inszeniert“ nutzen inszenierung.js. Ohne Skript oder bei „Bewegung reduzieren“ bleibt alles statisch.
+if (!document.body.classList.contains("inszeniert") && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.documentElement.classList.add("anim");
   const text = [".seitenkopf h1", ".held-text > *", ".kopfzeile", "h2", ".anlauf", ".zahlen > div", ".karte",
     ".preise li", ".paketkarten > li", ".beratung", ".merkmale li", ".notiz", ".schritte li", ".regionen > div", ".riese", ".blase", ".projekt figure",
