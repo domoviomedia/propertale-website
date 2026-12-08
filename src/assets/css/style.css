@@ -306,3 +306,41 @@ p { margin: 0 0 1em; }
   .fuss-gross { grid-template-columns: 1fr auto; padding-right: calc(var(--rand) + 260px); }
   .fuss-spalten { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 }
+
+/* Startseite: gestaffelter Scroll-Aufbau im freien Raster (Skript inszenierung.js) */
+/* Fotos im Originalformat */
+.start .karte img, .start .projekt .gross img, .start .projekt .klein-bild img, .start .teaser-raster img { aspect-ratio: auto; height: auto; }
+.start .held-quadrat img { aspect-ratio: 3 / 2; height: auto; }
+
+/* Leistungskarten: Text unter dem Bild, Bild nicht abgedunkelt */
+.start .karte .text { position: static; padding: 22px 26px 26px; background: none; }
+
+@media (min-width: 800px) {
+  /* Leistungskarten im Zickzack statt in einer Reihe */
+  .start .karten { grid-template-columns: repeat(12, 1fr); align-items: start; column-gap: 28px; }
+  .start .karte:nth-child(1) { grid-column: 1 / 6; }
+  .start .karte:nth-child(2) { grid-column: 7 / 12; margin-top: 18vh; }
+  .start .karte:nth-child(3) { grid-column: 2 / 7; margin-top: -10vh; grid-row: 2; }
+
+  /* Referenzen: großes Bild links, kleine Bilder rechts gegeneinander verschoben */
+  .start .projekt { grid-template-columns: repeat(12, 1fr); grid-template-rows: auto; align-items: start; }
+  .start .projekt .gross { grid-column: 1 / 8; grid-row: 1 / span 2; }
+  .start .projekt .klein-bild:nth-of-type(2) { grid-column: 8 / 13; grid-row: 1; margin-top: 14vh; }
+  .start .projekt .klein-bild:nth-of-type(3) { grid-column: 9 / 13; grid-row: 2; margin-top: 4vh; }
+
+  .start .teaser-raster figure { margin-top: 10vh; }
+}
+@media (max-width: 799px) {
+  .start .karte:nth-child(2) { margin-left: 12%; }
+  .start .karte:nth-child(3) { margin-right: 10%; }
+  .start .projekt .klein-bild:nth-of-type(2) { margin-left: 18%; }
+  .start .projekt .klein-bild:nth-of-type(3) { margin-right: 14%; }
+}
+
+/* Ausgangszustände, nur wenn das Skript läuft */
+.sv .sv-wort { display: inline-block; opacity: 0; transform: translateY(.25em); }
+.sv .sv-zeile { opacity: 0; transform: translateY(10px); }
+.sv .sv-ein { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .sv .sv-wort, .sv .sv-zeile, .sv .sv-ein { opacity: 1; transform: none; }
+}

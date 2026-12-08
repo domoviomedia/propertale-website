@@ -30,6 +30,8 @@ NAV = [("/leistungen/", "Leistungen & Preise"), ("/referenzen/", "Referenzen"), 
 PRICES = json.loads((SRC / "preise.json").read_text("utf-8"))
 # Neue Fassung, neue Adresse: Browser laden geänderte Formatierung sofort.
 CSS_VERSION = hashlib.sha256((SRC / "assets/css/style.css").read_bytes()).hexdigest()[:8]
+JS_VERSION = hashlib.sha256((SRC / "assets/js/main.js").read_bytes()).hexdigest()[:8]
+INSZENIERUNG_VERSION = hashlib.sha256((SRC / "assets/js/inszenierung.js").read_bytes()).hexdigest()[:8]
 
 
 def euro(value):
@@ -257,6 +259,10 @@ def page(meta, body):
     preload = (f'<link rel="preload" as="image" href="/assets/img/{HERO}-1600.jpg" imagesizes="100vw" '
                f'imagesrcset="/assets/img/{HERO}-800.jpg 800w, /assets/img/{HERO}-1600.jpg 1600w">') if path == "/" else ""
     canonical = f'<link rel="canonical" href="{SITE}{path}">' if not meta.get("noindex") else ""
+    # Startseite: eigener Scroll-Aufbau statt der normalen Einblendung
+    body_klasse = ' class="start"' if path == "/" else ""
+    inszenierung = (f'<script src="/assets/js/inszenierung.js?v={INSZENIERUNG_VERSION}" defer></script>\n'
+                    if path == "/" else "")
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -287,7 +293,7 @@ def page(meta, body):
 <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
 {ld}
 </head>
-<body>
+<body{body_klasse}>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <a class="marke" href="/" aria-label="Propertale, Startseite">{WORDMARK}</a>
@@ -307,8 +313,8 @@ def page(meta, body):
   </div>
   <div class="fuss-unten"><span class="lab">© 2026 Propertale</span><span class="lab">Rhein-Main · Real Estate Stories &amp; Visuals</span></div>
 </footer>
-<script src="/assets/js/main.js" defer></script>
-</body>
+<script src="/assets/js/main.js?v={JS_VERSION}" defer></script>
+{inszenierung}</body>
 </html>
 """
 
