@@ -27,7 +27,7 @@
         k.textContent.split(/(\s+)/).forEach((t) => {
           if (!t) return;
           if (/^\s+$/.test(t)) { frag.append(t); return; }
-          const s = document.createElement("span"); s.className = "sv-wort"; s.textContent = t; frag.append(s); teile.push(s);
+          const s = document.createElement("span"); s.className = t.includes("\u00ad") ? "sv-wort sv-trenn" : "sv-wort"; s.textContent = t; frag.append(s); teile.push(s);
         });
         k.replaceWith(frag);
       } else if (k.nodeType === 1 && !k.classList.contains("etikett")) lauf(k);

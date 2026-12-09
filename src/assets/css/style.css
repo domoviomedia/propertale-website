@@ -379,3 +379,21 @@ p { margin: 0 0 1em; }
   .projekt .schild { position: relative; left: auto; bottom: auto; transform: none; display: block; width: auto; max-width: none; margin: -26px 18px 0; }
   .projekt .gross { margin-bottom: 8px; }
 }
+
+/* Handy: Kopfzeilen untereinander, Knöpfe einzeilig, größere Tippflächen */
+@media (max-width: 799px) {
+  .kopfzeile { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .held-fuss .lab + .lab { display: none; }
+  .kaesten { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+  .kaesten span { padding: 14px 18px; }
+  .paketkarten .knopf, .beratung .knopf { align-self: stretch; padding: 0 18px; gap: .5em; font-size: .92rem; white-space: nowrap; }
+  .fuss-spalten a { display: inline-block; padding: 8px 0; }
+}
+/* Wörter mit weichem Trennstrich bleiben inline, damit sie auf schmalen Handys umbrechen können */
+.sv .sv-wort.sv-trenn { display: inline; }
+@media (max-width: 359px) {
+  .paketkarten .knopf, .beratung .knopf { white-space: normal; }
+}
+/* Lange Wörter in der Preisliste (z. B. Dämmerungsaufnahmen) dürfen auf sehr schmalen Handys trennen */
+.preise li > div { min-width: 0; }
+.preise strong { hyphens: auto; overflow-wrap: break-word; }
