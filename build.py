@@ -27,6 +27,9 @@ INSTAGRAM = "https://www.instagram.com/propertale.media/"
 # Meta-Pixel (Instagram/Facebook-Werbung): Nummer aus dem Meta Events Manager hier eintragen.
 # Leer = kein Pixel, kein Cookie-Hinweis, Datenschutz bleibt bei „Keine Cookies, kein Tracking“.
 META_PIXEL_ID = "1361451829371936"
+# Google Ads: Tag-ID/Conversion-Label der Aktion „Anfrage Kontaktformular“. Lädt nur mit derselben Einwilligung.
+# Leer = kein Google-Tag.
+GOOGLE_ADS = "AW-18557723323/5gPeCJe_xModELvFgZFF"
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
@@ -37,6 +40,8 @@ PRICES = json.loads((SRC / "preise.json").read_text("utf-8"))
 STIMMEN = json.loads((SRC / "stimmen.json").read_text("utf-8"))
 if META_PIXEL_ID and not META_PIXEL_ID.isdigit():
     raise SystemExit("META_PIXEL_ID besteht nur aus Ziffern")
+if GOOGLE_ADS and not re.fullmatch(r"AW-\d+/[A-Za-z0-9_-]+", GOOGLE_ADS):
+    raise SystemExit("GOOGLE_ADS sieht aus wie AW-123/Label")
 # Neue Fassung, neue Adresse: Browser laden geänderte Formatierung sofort.
 CSS_VERSION = hashlib.sha256((SRC / "assets/css/style.css").read_bytes()).hexdigest()[:8]
 JS_VERSION = hashlib.sha256((SRC / "assets/js/main.js").read_bytes()).hexdigest()[:8]
@@ -132,16 +137,21 @@ def stimmen():
 
 TRACKING_AUS = ("<h2>3. Keine Cookies, kein Tracking</h2>\n  <p>Diese Website setzt keine Cookies, nutzt keine "
                 "Analyse-Werkzeuge und bindet keine Inhalte Dritter ein. Schriften und Bilder liegen auf dem eigenen Webspace.</p>")
-# Entwurf, vor dem Einschalten des Pixels selbst prüfen (oder prüfen lassen).
-TRACKING_AN = ("<h2>3. Meta-Pixel, nur mit Ihrer Einwilligung</h2>\n  <p>Wenn Sie im Cookie-Hinweis „Alle akzeptieren“ wählen, "
-               "lädt diese Website den Meta-Pixel der Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland. Damit "
-               "messe ich, ob Werbeanzeigen auf Instagram und Facebook zu Besuchen und Anfragen führen, und kann Anzeigen "
-               "passenden Personen zeigen. Dabei werden Cookies gesetzt und Daten wie IP-Adresse, Browserangaben, besuchte "
-               "Seiten und das Absenden einer Anfrage an Meta übermittelt, auch in die USA (Datenschutzrahmen EU-USA). "
-               "Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Für die Verarbeitung "
-               "bei Meta sind Meta und ich gemeinsam verantwortlich (Art. 26 DSGVO). Ohne Einwilligung wird nichts geladen. "
-               "Ihre Wahl wird nur in Ihrem Browser gespeichert. Sie können sie jederzeit über „Cookie-Einstellungen“ unten "
-               "auf jeder Seite widerrufen. Weitere Informationen: https://www.facebook.com/privacy/policy/</p>\n"
+# Entwurf, vor dem Einschalten selbst prüfen (oder prüfen lassen).
+TRACKING_AN = ("<h2>3. Werbemessung mit Meta und Google, nur mit Ihrer Einwilligung</h2>\n  <p>Wenn Sie im Cookie-Hinweis "
+               "„Alle akzeptieren“ wählen, lädt diese Website zwei Dienste, mit denen ich messe, ob meine Werbeanzeigen zu "
+               "Besuchen und Anfragen führen:</p>\n  <ul>\n"
+               "    <li><strong>Meta-Pixel</strong> der Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland, für "
+               "Anzeigen auf Instagram und Facebook. Dafür sind Meta und ich gemeinsam verantwortlich (Art. 26 DSGVO). "
+               "Weitere Informationen: https://www.facebook.com/privacy/policy/</li>\n"
+               "    <li><strong>Google-Ads-Conversion-Tracking</strong> der Google Ireland Ltd., Gordon House, Barrow Street, "
+               "Dublin 4, Irland, für Anzeigen in der Google-Suche. Weitere Informationen: https://policies.google.com/privacy</li>\n"
+               "  </ul>\n  <p>Dabei werden Cookies gesetzt und Daten wie IP-Adresse, Browserangaben, besuchte Seiten, der Klick "
+               "auf eine Anzeige und das Absenden einer Anfrage an Meta bzw. Google übermittelt, auch in die USA "
+               "(Datenschutzrahmen EU-USA). Meta kann Anzeigen außerdem passenden Personen zeigen. Rechtsgrundlage ist Ihre "
+               "Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung wird nichts geladen. Ihre Wahl "
+               "wird nur in Ihrem Browser gespeichert. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf jeder "
+               "Seite widerrufen.</p>\n"
                "  <p>Ohne Einwilligung setzt diese Website keine Cookies, nutzt keine Analyse-Werkzeuge und bindet keine "
                "Inhalte Dritter ein. Schriften und Bilder liegen auf dem eigenen Webspace.</p>")
 
@@ -325,7 +335,7 @@ def page(meta, body):
     # Handy: Anrufen und Anfrage immer erreichbar, außer dort, wo man schon anfragt.
     leiste = ("" if path in ("/kontakt/", "/danke/") else
               f'<div class="schnellleiste"><a href="tel:{TEL_LINK}">Anrufen</a><a href="/kontakt/">Shooting anfragen</a></div>\n')
-    einwilligung = (f'<script src="/assets/js/einwilligung.js?v={EINWILLIGUNG_VERSION}" data-pixel="{META_PIXEL_ID}" defer></script>\n'
+    einwilligung = (f'<script src="/assets/js/einwilligung.js?v={EINWILLIGUNG_VERSION}" data-pixel="{META_PIXEL_ID}" data-google="{GOOGLE_ADS}" defer></script>\n'
                     if META_PIXEL_ID else "")
     cookie_link = '<br><button class="cookie-wahl" type="button">Cookie-Einstellungen</button>' if META_PIXEL_ID else ""
     return f"""<!doctype html>
