@@ -397,3 +397,9 @@ p { margin: 0 0 1em; }
 /* Lange Wörter in der Preisliste (z. B. Dämmerungsaufnahmen) dürfen auf sehr schmalen Handys trennen */
 .preise li > div { min-width: 0; }
 .preise strong { hyphens: auto; overflow-wrap: break-word; }
+
+/* Immobilienfilm auf Referenzen */
+.film h2 { margin: 0 0 .5em; }
+.film .anlauf { max-width: 36em; margin: 0 0 clamp(28px, 4vw, 48px); }
+.film-rahmen { margin: 0; }
+.film-rahmen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }

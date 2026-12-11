@@ -59,7 +59,7 @@
     .filter((el) => !el.closest(".held-text"));
   ein.forEach((el) => el.classList.add("sv-ein"));
   const richtungen = ["rechts", "unten", "links", "oben"];
-  const bilder = $$(".held-quadrat img, .karte .bild, .teaser-raster figure, .projekt figure, .homestaging-gross, .homestaging-paar figure").map((el, i) => ({ el, von: richtungen[i % 4] }));
+  const bilder = $$(".held-quadrat img, .karte .bild, .teaser-raster figure, .projekt figure, .homestaging-gross, .homestaging-paar figure, .film-rahmen").map((el, i) => ({ el, von: richtungen[i % 4] }));
 
   // Zahlen zählen hoch, wenn sie ins Bild kommen.
   const gezaehlt = new WeakSet();
