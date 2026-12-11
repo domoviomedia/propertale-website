@@ -26,7 +26,7 @@ TEL_LINK = "+491718181922"
 INSTAGRAM = "https://www.instagram.com/propertale.media/"
 # Meta-Pixel (Instagram/Facebook-Werbung): Nummer aus dem Meta Events Manager hier eintragen.
 # Leer = kein Pixel, kein Cookie-Hinweis, Datenschutz bleibt bei „Keine Cookies, kein Tracking“.
-META_PIXEL_ID = ""
+META_PIXEL_ID = "1361451829371936"
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
