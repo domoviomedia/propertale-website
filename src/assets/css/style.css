@@ -409,3 +409,11 @@ p { margin: 0 0 1em; }
   .film-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 60px; max-width: 1180px; }
   .film h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
 }
+
+/* Startseite Desktop: Hero-Bild so hoch wie der Textblock links */
+@media (min-width: 1000px) {
+  .start .held { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); align-items: stretch; gap: clamp(40px, 4vw, 72px); }
+  .start .held-quadrat { max-width: none; align-self: stretch; display: flex; }
+  .start .held-quadrat img { aspect-ratio: auto; height: 100%; min-height: 520px; max-height: 88vh; object-position: 50% 50%; }
+  .start .held-text h1 { font-size: clamp(3.4rem, 5.4vw, 6.2rem); }
+}
