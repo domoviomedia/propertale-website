@@ -398,8 +398,14 @@ p { margin: 0 0 1em; }
 .preise li > div { min-width: 0; }
 .preise strong { hyphens: auto; overflow-wrap: break-word; }
 
-/* Immobilienfilm auf Referenzen */
+/* Immobilienfilm (Startseite und Referenzen), kompakt: Text links, Film rechts */
+.film-raster { display: grid; gap: 28px; align-items: center; }
 .film h2 { margin: 0 0 .5em; }
-.film .anlauf { max-width: 36em; margin: 0 0 clamp(28px, 4vw, 48px); }
+.film .anlauf { max-width: 30em; margin: 0; }
 .film-rahmen { margin: 0; }
 .film-rahmen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.film + .block { border-top: 1px solid var(--linie); }
+@media (min-width: 800px) {
+  .film-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 60px; max-width: 1180px; }
+  .film h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+}

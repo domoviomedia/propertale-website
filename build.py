@@ -91,13 +91,30 @@ BOGEN = ('<svg class="bogen" viewBox="0 0 400 400" aria-hidden="true"><defs><pat
          'textLength="930" lengthAdjust="spacing">REAL ESTATE STORIES · PROPERTALE · REAL ESTATE STORIES · PROPERTALE ·</textPath></text></svg>')
 
 
+FILM = """<section class="block film">
+  <div class="kopfzeile"><span class="etikett">// Immobilienfilm</span><span class="lab">60 Sekunden</span></div>
+  <div class="film-raster">
+    <div class="film-text">
+      <h2>Ein Rundgang in einer Minute.</h2>
+      <p class="anlauf">Altbau mit Dachgeschoss: Fassade, Details und Räume als kurzer Film für Exposé, Portale und Social Media.</p>
+    </div>
+    <figure class="film-rahmen">
+      <video controls playsinline preload="none" poster="/assets/video/immobilienfilm-altbau-poster.jpg" width="1920" height="1080" aria-label="Immobilienfilm einer Altbauwohnung mit Dachgeschoss">
+        <source src="/assets/video/immobilienfilm-altbau-720.mp4" type="video/mp4" media="(max-width: 799px)">
+        <source src="/assets/video/immobilienfilm-altbau-1080.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>"""
+
+
 def fill(text):
     text = re.sub(r"\{\{img:([^|}]+)\|([^|}]+)(?:\|([^}]+))?\}\}",
                   lambda m: picture(m[1], m[2], m[3] or "100vw"), text)
     text = re.sub(r"\{\{hero:([^|}]+)\|([^}]+)\}\}", lambda m: picture(m[1], m[2], eager=True), text)
     text = re.sub(r"\{\{preise:([^}]+)\}\}", lambda m: price_table(m[1]), text)
     text = re.sub(r"\{\{pakete:([^}]+)\}\}", lambda m: paket_karten(m[1]), text)
-    for key, value in {"mail": MAIL, "tel": TEL, "tel_link": TEL_LINK, "site": SITE, "instagram": INSTAGRAM, "bogen": BOGEN}.items():
+    for key, value in {"mail": MAIL, "tel": TEL, "tel_link": TEL_LINK, "site": SITE, "instagram": INSTAGRAM, "bogen": BOGEN, "film": FILM}.items():
         text = text.replace("{{" + key + "}}", value)
     if "{{" in text:
         raise SystemExit("Unbekannter Platzhalter: " + text[text.index("{{"):][:40])
