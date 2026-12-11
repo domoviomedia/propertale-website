@@ -417,3 +417,30 @@ p { margin: 0 0 1em; }
   .start .held-quadrat img { aspect-ratio: auto; height: 100%; min-height: 520px; max-height: 88vh; object-position: 50% 50%; }
   .start .held-text h1 { font-size: clamp(3.4rem, 5.4vw, 6.2rem); }
 }
+
+/* Handy: feste Leiste mit Anrufen und Anfrage, damit aus Anzeigen sofort ein Kontakt möglich ist */
+.schnellleiste { display: none; }
+@media (max-width: 799px) {
+  body[data-leiste] { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .schnellleiste { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 10px var(--rand) calc(10px + env(safe-area-inset-bottom)); background: rgba(22,21,15,.94); backdrop-filter: blur(8px); border-top: 1px solid var(--linie); }
+  .schnellleiste a { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; text-decoration: none; font: 600 1rem var(--anzeige); color: var(--papier); border: 1px solid rgba(243,239,230,.5); }
+  .schnellleiste a:last-child { background: var(--papier); color: var(--tinte); border-color: var(--papier); }
+}
+
+/* Kundenstimmen (nur sichtbar, wenn src/stimmen.json Einträge hat) */
+.stimmen-raster { display: grid; gap: clamp(20px, 3vw, 40px); }
+@media (min-width: 800px) { .stimmen-raster { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
+.stimme { margin: 0; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--linie); border-radius: 18px; }
+.stimme blockquote { margin: 0 0 1.4rem; font-size: 1.25rem; line-height: 1.45; }
+.stimme figcaption { color: var(--leise); font-size: .95rem; }
+.stimme figcaption b { color: var(--papier); font-weight: 600; }
+
+/* Cookie-Hinweis (nur mit Meta-Pixel) */
+.einwilligung { position: fixed; z-index: 40; left: var(--rand); right: var(--rand); bottom: 20px; max-width: 640px; margin-left: auto; padding: 22px 24px; background: var(--papier); color: var(--tinte); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+.einwilligung p { margin: 0 0 16px; font-size: .95rem; line-height: 1.5; }
+.einwilligung a { color: inherit; }
+.einwilligung div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.einwilligung button { min-height: 48px; border-radius: 999px; border: 1px solid var(--tinte); background: none; color: var(--tinte); font: 600 .95rem var(--anzeige); cursor: pointer; }
+.einwilligung button[data-wahl="ja"] { background: var(--tinte); color: var(--papier); }
+.cookie-wahl { padding: 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 799px) { body[data-leiste] .einwilligung { bottom: calc(86px + env(safe-area-inset-bottom)); } }

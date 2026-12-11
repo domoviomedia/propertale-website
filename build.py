@@ -6,6 +6,8 @@ Platzhalter im Text:
   {{img:name|Alt-Text|sizes}}   Foto mit 800/1600er-Quelle
   {{hero:name|Alt-Text}}        wie img, aber sofort geladen
   {{preise:Gruppe}}             Preisliste aus src/preise.json
+  {{stimmen}}                   Kundenstimmen aus src/stimmen.json (leer = nichts)
+  {{tracking}}                  Datenschutz-Abschnitt passend zu META_PIXEL_ID
   {{mail}} {{tel}} {{tel_link}} {{site}}
 """
 import hashlib
@@ -22,15 +24,23 @@ MAIL = "info@propertale.de"
 TEL = "0171 8181922"
 TEL_LINK = "+491718181922"
 INSTAGRAM = "https://www.instagram.com/propertale.media/"
+# Meta-Pixel (Instagram/Facebook-Werbung): Nummer aus dem Meta Events Manager hier eintragen.
+# Leer = kein Pixel, kein Cookie-Hinweis, Datenschutz bleibt bei „Keine Cookies, kein Tracking“.
+META_PIXEL_ID = ""
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "public"
 NAV = [("/leistungen/", "Leistungen & Preise"), ("/referenzen/", "Referenzen"), ("/ablauf/", "Ablauf")]
 PRICES = json.loads((SRC / "preise.json").read_text("utf-8"))
+# Nur echte Kundenstimmen mit Einverständnis eintragen: [{"text": "...", "name": "...", "rolle": "..."}]
+STIMMEN = json.loads((SRC / "stimmen.json").read_text("utf-8"))
+if META_PIXEL_ID and not META_PIXEL_ID.isdigit():
+    raise SystemExit("META_PIXEL_ID besteht nur aus Ziffern")
 # Neue Fassung, neue Adresse: Browser laden geänderte Formatierung sofort.
 CSS_VERSION = hashlib.sha256((SRC / "assets/css/style.css").read_bytes()).hexdigest()[:8]
 JS_VERSION = hashlib.sha256((SRC / "assets/js/main.js").read_bytes()).hexdigest()[:8]
+EINWILLIGUNG_VERSION = hashlib.sha256((SRC / "assets/js/einwilligung.js").read_bytes()).hexdigest()[:8]
 # Seiten mit gestaffeltem Scroll-Aufbau (inszenierung.js) und ihre Klasse für seitenbezogene Gestaltung
 INSZENIERT = {"/": "start", "/referenzen/": "referenzen", "/leistungen/": "leistungen", "/ablauf/": "ablauf",
               "/immobilienfotograf-rhein-main/": "region"}
@@ -108,13 +118,41 @@ FILM = """<section class="block film">
 </section>"""
 
 
+def stimmen():
+    if not STIMMEN:
+        return ""
+    karten = "".join(
+        f'<figure class="stimme"><blockquote>„{escape(s["text"])}“</blockquote>'
+        f'<figcaption><b>{escape(s["name"])}</b>{" · " + escape(s["rolle"]) if s.get("rolle") else ""}</figcaption></figure>'
+        for s in STIMMEN)
+    return ('<section class="block stimmen" style="border-top:1px solid var(--linie)">'
+            '<div class="kopfzeile"><span class="etikett">// Kundenstimmen</span><span class="lab">Makler und Eigentümer</span></div>'
+            f'<div class="stimmen-raster">{karten}</div></section>')
+
+
+TRACKING_AUS = ("<h2>3. Keine Cookies, kein Tracking</h2>\n  <p>Diese Website setzt keine Cookies, nutzt keine "
+                "Analyse-Werkzeuge und bindet keine Inhalte Dritter ein. Schriften und Bilder liegen auf dem eigenen Webspace.</p>")
+# Entwurf, vor dem Einschalten des Pixels selbst prüfen (oder prüfen lassen).
+TRACKING_AN = ("<h2>3. Meta-Pixel, nur mit Ihrer Einwilligung</h2>\n  <p>Wenn Sie im Cookie-Hinweis „Alle akzeptieren“ wählen, "
+               "lädt diese Website den Meta-Pixel der Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland. Damit "
+               "messe ich, ob Werbeanzeigen auf Instagram und Facebook zu Besuchen und Anfragen führen, und kann Anzeigen "
+               "passenden Personen zeigen. Dabei werden Cookies gesetzt und Daten wie IP-Adresse, Browserangaben, besuchte "
+               "Seiten und das Absenden einer Anfrage an Meta übermittelt, auch in die USA (Datenschutzrahmen EU-USA). "
+               "Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Für die Verarbeitung "
+               "bei Meta sind Meta und ich gemeinsam verantwortlich (Art. 26 DSGVO). Ohne Einwilligung wird nichts geladen. "
+               "Ihre Wahl wird nur in Ihrem Browser gespeichert. Sie können sie jederzeit über „Cookie-Einstellungen“ unten "
+               "auf jeder Seite widerrufen. Weitere Informationen: https://www.facebook.com/privacy/policy/</p>\n"
+               "  <p>Ohne Einwilligung setzt diese Website keine Cookies, nutzt keine Analyse-Werkzeuge und bindet keine "
+               "Inhalte Dritter ein. Schriften und Bilder liegen auf dem eigenen Webspace.</p>")
+
+
 def fill(text):
     text = re.sub(r"\{\{img:([^|}]+)\|([^|}]+)(?:\|([^}]+))?\}\}",
                   lambda m: picture(m[1], m[2], m[3] or "100vw"), text)
     text = re.sub(r"\{\{hero:([^|}]+)\|([^}]+)\}\}", lambda m: picture(m[1], m[2], eager=True), text)
     text = re.sub(r"\{\{preise:([^}]+)\}\}", lambda m: price_table(m[1]), text)
     text = re.sub(r"\{\{pakete:([^}]+)\}\}", lambda m: paket_karten(m[1]), text)
-    for key, value in {"mail": MAIL, "tel": TEL, "tel_link": TEL_LINK, "site": SITE, "instagram": INSTAGRAM, "bogen": BOGEN, "film": FILM}.items():
+    for key, value in {"stimmen": stimmen(), "tracking": TRACKING_AN if META_PIXEL_ID else TRACKING_AUS, "mail": MAIL, "tel": TEL, "tel_link": TEL_LINK, "site": SITE, "instagram": INSTAGRAM, "bogen": BOGEN, "film": FILM}.items():
         text = text.replace("{{" + key + "}}", value)
     if "{{" in text:
         raise SystemExit("Unbekannter Platzhalter: " + text[text.index("{{"):][:40])
@@ -284,6 +322,12 @@ def page(meta, body):
     body_klasse = f' class="inszeniert {seite}"' if seite else ""
     inszenierung = (f'<script src="/assets/js/inszenierung.js?v={INSZENIERUNG_VERSION}" defer></script>\n'
                     if seite else "")
+    # Handy: Anrufen und Anfrage immer erreichbar, außer dort, wo man schon anfragt.
+    leiste = ("" if path in ("/kontakt/", "/danke/") else
+              f'<div class="schnellleiste"><a href="tel:{TEL_LINK}">Anrufen</a><a href="/kontakt/">Shooting anfragen</a></div>\n')
+    einwilligung = (f'<script src="/assets/js/einwilligung.js?v={EINWILLIGUNG_VERSION}" data-pixel="{META_PIXEL_ID}" defer></script>\n'
+                    if META_PIXEL_ID else "")
+    cookie_link = '<br><button class="cookie-wahl" type="button">Cookie-Einstellungen</button>' if META_PIXEL_ID else ""
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -314,7 +358,7 @@ def page(meta, body):
 <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
 {ld}
 </head>
-<body{body_klasse}>
+<body{body_klasse}{' data-leiste' if leiste else ''}>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <a class="marke" href="/" aria-label="Propertale, Startseite">{WORDMARK}</a>
@@ -330,12 +374,12 @@ def page(meta, body):
     <div><a class="marke" href="/" aria-label="Propertale, Startseite">{WORDMARK}</a><p>Immobilienfotografie<br>Rhein-Main-Gebiet</p></div>
     <div><a href="mailto:{MAIL}">{MAIL}</a><br><a href="tel:{TEL_LINK}">{TEL}</a><br><a href="{INSTAGRAM}" rel="noopener">Instagram @propertale.media</a></div>
     <div><a href="/immobilienfotograf-rhein-main/">Region</a><br><a href="/haeufige-fragen/">Häufige Fragen</a></div>
-    <div><a href="/impressum/">Impressum</a><br><a href="/datenschutz/">Datenschutz</a><br><a href="/widerruf/">Widerruf</a></div>
+    <div><a href="/impressum/">Impressum</a><br><a href="/datenschutz/">Datenschutz</a><br><a href="/widerruf/">Widerruf</a>{cookie_link}</div>
   </div>
   <div class="fuss-unten"><span class="lab">© 2026 Propertale</span><span class="lab">Rhein-Main · Real Estate Stories &amp; Visuals</span></div>
 </footer>
-<script src="/assets/js/main.js?v={JS_VERSION}" defer></script>
-{inszenierung}</body>
+{leiste}<script src="/assets/js/main.js?v={JS_VERSION}" defer></script>
+{inszenierung}{einwilligung}</body>
 </html>
 """
 

@@ -1,4 +1,6 @@
-// Inszenierte Seiten: Titel Wort für Wort, Angaben Zeile für Zeile, Fotos aus wechselnden Richtungen,
+// Inszenierte Seiten: Der Auftakt (Titel, Text, Knöpfe) steht nach gut einer halben Sekunde,
+// damit Besucher aus Anzeigen nicht auf eine leere Fläche schauen.
+// Titel Wort für Wort, Angaben Zeile für Zeile, Fotos aus wechselnden Richtungen,
 // alles an die Scrollposition gekoppelt.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -38,7 +40,7 @@
 
   const auftakt = $$(".held-text h1, .seitenkopf h1").map((el) => zerlege(el));
   auftakt.flat().forEach((w, i) => {
-    w.style.transition = `opacity 1s cubic-bezier(.2,.7,.2,1) ${0.2 + i * 0.12}s, transform 1s cubic-bezier(.2,.7,.2,1) ${0.2 + i * 0.12}s`;
+    w.style.transition = `opacity .6s cubic-bezier(.2,.7,.2,1) ${i * 0.04}s, transform .6s cubic-bezier(.2,.7,.2,1) ${i * 0.04}s`;
     requestAnimationFrame(() => requestAnimationFrame(() => { w.style.opacity = 1; w.style.transform = "none"; }));
   });
 
@@ -51,7 +53,7 @@
   const start = $$(".held-text .anlauf, .held-text .knoepfe");
   start.forEach((el, i) => {
     el.classList.add("sv-ein");
-    el.style.transition = `opacity 1s ease ${0.7 + i * 0.2}s, transform 1s cubic-bezier(.2,.7,.2,1) ${0.7 + i * 0.2}s`;
+    el.style.transition = `opacity .6s ease ${0.2 + i * 0.1}s, transform .6s cubic-bezier(.2,.7,.2,1) ${0.2 + i * 0.1}s`;
     el.style.transform = "translateY(16px)";
     requestAnimationFrame(() => requestAnimationFrame(() => { el.style.opacity = 1; el.style.transform = "none"; }));
   });
