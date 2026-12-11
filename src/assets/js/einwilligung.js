@@ -3,6 +3,7 @@
 (() => {
   const PIXEL = document.currentScript.dataset.pixel;
   const GOOGLE = document.currentScript.dataset.google || ""; // "AW-123/Label"
+  const GOOGLE_ANRUF = document.currentScript.dataset.googleAnruf || ""; // eigene Conversion für Anruf-Klicks, darf fehlen
   // Neuer Schlüssel, seit Google dazukam: wer früher nur Meta zugestimmt hat, wird neu gefragt.
   const SCHLUESSEL = "propertale-einwilligung-2";
   if (!/^\d+$/.test(PIXEL || "")) return;
@@ -38,7 +39,19 @@
     if (location.pathname === "/danke/") gtag("event", "conversion", { send_to: GOOGLE });
   };
 
-  const ladeAlles = () => { ladePixel(); ladeGoogle(); };
+  // Klick auf eine Telefonnummer (Handy-Leiste, Kontakt, Fuß) zählt als Kontaktversuch.
+  let anrufeZaehlen = false;
+  const zaehleAnrufe = () => {
+    if (anrufeZaehlen) return;
+    anrufeZaehlen = true;
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest || !e.target.closest('a[href^="tel:"]')) return;
+      if (window.fbq) fbq("track", "Contact");
+      if (window.gtag && /^AW-\d+\/[\w-]+$/.test(GOOGLE_ANRUF)) gtag("event", "conversion", { send_to: GOOGLE_ANRUF });
+    });
+  };
+
+  const ladeAlles = () => { ladePixel(); ladeGoogle(); zaehleAnrufe(); };
 
   const hinweis = () => {
     if (document.querySelector(".einwilligung")) return;

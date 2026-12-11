@@ -30,6 +30,8 @@ META_PIXEL_ID = "1361451829371936"
 # Google Ads: Tag-ID/Conversion-Label der Aktion „Anfrage Kontaktformular“. Lädt nur mit derselben Einwilligung.
 # Leer = kein Google-Tag.
 GOOGLE_ADS = "AW-18557723323/5gPeCJe_xModELvFgZFF"
+# Optional: eigene Conversion „Anruf-Klick“ (AW-…/Label). Leer = Anruf-Klicks zählt nur Meta.
+GOOGLE_ADS_ANRUF = "AW-18557723323/knrWCJf5vcodELvFgZFF"
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
@@ -42,6 +44,8 @@ if META_PIXEL_ID and not META_PIXEL_ID.isdigit():
     raise SystemExit("META_PIXEL_ID besteht nur aus Ziffern")
 if GOOGLE_ADS and not re.fullmatch(r"AW-\d+/[A-Za-z0-9_-]+", GOOGLE_ADS):
     raise SystemExit("GOOGLE_ADS sieht aus wie AW-123/Label")
+if GOOGLE_ADS_ANRUF and not re.fullmatch(r"AW-\d+/[A-Za-z0-9_-]+", GOOGLE_ADS_ANRUF):
+    raise SystemExit("GOOGLE_ADS_ANRUF sieht aus wie AW-123/Label")
 # Neue Fassung, neue Adresse: Browser laden geänderte Formatierung sofort.
 CSS_VERSION = hashlib.sha256((SRC / "assets/css/style.css").read_bytes()).hexdigest()[:8]
 JS_VERSION = hashlib.sha256((SRC / "assets/js/main.js").read_bytes()).hexdigest()[:8]
@@ -147,7 +151,7 @@ TRACKING_AN = ("<h2>3. Werbemessung mit Meta und Google, nur mit Ihrer Einwillig
                "    <li><strong>Google-Ads-Conversion-Tracking</strong> der Google Ireland Ltd., Gordon House, Barrow Street, "
                "Dublin 4, Irland, für Anzeigen in der Google-Suche. Weitere Informationen: https://policies.google.com/privacy</li>\n"
                "  </ul>\n  <p>Dabei werden Cookies gesetzt und Daten wie IP-Adresse, Browserangaben, besuchte Seiten, der Klick "
-               "auf eine Anzeige und das Absenden einer Anfrage an Meta bzw. Google übermittelt, auch in die USA "
+               "auf eine Anzeige, ein Klick auf die Telefonnummer und das Absenden einer Anfrage an Meta bzw. Google übermittelt, auch in die USA "
                "(Datenschutzrahmen EU-USA). Meta kann Anzeigen außerdem passenden Personen zeigen. Rechtsgrundlage ist Ihre "
                "Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung wird nichts geladen. Ihre Wahl "
                "wird nur in Ihrem Browser gespeichert. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf jeder "
@@ -335,7 +339,7 @@ def page(meta, body):
     # Handy: Anrufen und Anfrage immer erreichbar, außer dort, wo man schon anfragt.
     leiste = ("" if path in ("/kontakt/", "/danke/") else
               f'<div class="schnellleiste"><a href="tel:{TEL_LINK}">Anrufen</a><a href="/kontakt/">Shooting anfragen</a></div>\n')
-    einwilligung = (f'<script src="/assets/js/einwilligung.js?v={EINWILLIGUNG_VERSION}" data-pixel="{META_PIXEL_ID}" data-google="{GOOGLE_ADS}" defer></script>\n'
+    einwilligung = (f'<script src="/assets/js/einwilligung.js?v={EINWILLIGUNG_VERSION}" data-pixel="{META_PIXEL_ID}" data-google="{GOOGLE_ADS}" data-google-anruf="{GOOGLE_ADS_ANRUF}" defer></script>\n'
                     if META_PIXEL_ID else "")
     cookie_link = '<br><button class="cookie-wahl" type="button">Cookie-Einstellungen</button>' if META_PIXEL_ID else ""
     return f"""<!doctype html>
