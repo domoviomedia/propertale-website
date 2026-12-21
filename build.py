@@ -188,7 +188,7 @@ SERVICES = ["Immobilienfotografie", "Immobilienvideo", "Drohnenaufnahmen", "Luft
             "Virtuelles Homestaging", "Möbel digital entfernen", "Dämmerungsaufnahmen", "Social-Media-Reels für Immobilien", "Exposé-Fotos"]
 DESCRIPTION = ("Propertale ist Immobilienfotografie von Fatih Gökce aus Groß-Umstadt: Fotos, Video und "
                "Drohnenaufnahmen für Makler, Bauträger und private Eigentümer im Rhein-Main-Gebiet, "
-               "mit festen Preisen und Lieferung per Downloadlink in 3 Werktagen.")
+               "mit festen Preisen und Lieferung per Downloadlink in 48 Stunden.")
 
 
 def offer(entry):
@@ -277,7 +277,7 @@ Kleinunternehmer gemäß § 19 UStG, alle Preise sind Endpreise ohne Umsatzsteue
 ## Leistungen
 
 {", ".join(SERVICES)}. Fotos, Video und Drohne entstehen in einem Termin vor Ort. Jedes Foto wird \
-einzeln ausgewählt und bearbeitet. Lieferung per Downloadlink in 3 Werktagen, mit Express in 24 Stunden. \
+einzeln ausgewählt und bearbeitet. Lieferung per Downloadlink in 48 Stunden. \
 Die Medien dürfen für die Vermarktung auf allen Kanälen genutzt werden (Exposé, Immobilienportale, Website, Social Media).
 
 ## Für wen

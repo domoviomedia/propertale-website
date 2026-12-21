@@ -27,6 +27,5 @@
  {"group": "Zusatzleistungen", "title": "360°-Rundgang", "price": 179, "from": true, "unit": "Pauschale", "text": "Virtueller Rundgang durch die Immobilie"},
  {"group": "Zusatzleistungen", "title": "Virtuelles Homestaging", "price": 29, "from": false, "unit": "Bild", "text": "Digitale Möblierung, sichtbar gekennzeichnet"},
  {"group": "Zusatzleistungen", "title": "Möbel digital entfernen", "price": 25, "from": false, "unit": "Bild", "text": "Raum leer dargestellt"},
- {"group": "Zusatzleistungen", "title": "Dämmerungsaufnahmen", "price": 129, "from": false, "unit": "Pauschale", "text": "Außenaufnahmen zur blauen Stunde"},
- {"group": "Zusatzleistungen", "title": "Expresslieferung", "price": 89, "from": false, "unit": "Pauschale", "text": "Lieferung innerhalb von 24 Stunden"}
+ {"group": "Zusatzleistungen", "title": "Dämmerungsaufnahmen", "price": 129, "from": false, "unit": "Pauschale", "text": "Außenaufnahmen zur blauen Stunde"}
 ]
