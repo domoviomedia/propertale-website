@@ -1,6 +1,6 @@
 {"path":"/kontakt/","crumb":"Kontakt","title":"Kontakt und Anfrage | Propertale","description":"Shooting für Ihre Immobilie anfragen: per Formular, E-Mail, Telefon oder Instagram. Propertale, Immobilienfotografie im Rhein-Main-Gebiet."}
 <section class="seitenkopf">
-  <h1><span class="etikett">Immobilien-Shooting anfragen</span>Welche Immobilie zeigen wir als Nächstes?</h1>
+  <h1><span class="etikett">Immobilien-Shooting anfragen</span>Drei Fragen zu Ihrer Immobilie.</h1>
   {{bogen}}
 </section>
 <section class="block" id="formular" style="padding-top:20px">
@@ -13,21 +13,22 @@
         <a href="{{instagram}}" rel="noopener">@propertale.media<span>Instagram</span></a>
       </div>
       <div class="blasen" style="margin-top:50px">
-        <div class="blase f">Was soll in die Anfrage?</div>
-        <div class="blase a">Immobilie, Ort, Wohnfläche und Wunschtermin. Sie bekommen ein Angebot.</div>
+        <div class="blase f">Was passt in die Antworten?</div>
+        <div class="blase a">Ein, zwei Sätze genügen. Sie bekommen ein Angebot.</div>
       </div>
     </div>
     <div class="notiz" style="max-width:none">
       <div class="hd"><span>Anfrage</span><span>Unverbindlich</span></div>
-      <p id="fehler" class="fehler" role="alert" hidden>Bitte füllen Sie Name, E-Mail und Nachricht aus.</p>
+      <p id="fehler" class="fehler" role="alert" hidden>Bitte füllen Sie Name, E-Mail und die erste Frage aus.</p>
   <form class="formular" action="/kontakt.php" method="post">
+    <label class="breit wahl" hidden>Ihre Auswahl<select name="leistung"><option>Noch offen</option><option>Beratung</option><option>Fotos: Essential</option><option>Fotos: Classic</option><option>Fotos: Complete</option><option>Paket Social Listing</option><option>Paket Premium Listing</option><option>Paket Luxury Estate</option><option>Zusatzleistung (Video, Drohne, Homestaging …)</option><option>Makler-Konditionen</option></select></label>
+    <label class="breit frage"><span>1. Was muss sich ändern? *</span><textarea name="aendern" required rows="3" maxlength="2000" placeholder="z. B. Die Handyfotos sollen durch gute Bilder ersetzt werden."></textarea></label>
+    <label class="breit frage"><span>2. Warum jetzt?</span><textarea name="warum" rows="2" maxlength="2000" placeholder="z. B. Der Verkauf startet im März."></textarea></label>
+    <label class="breit frage"><span>3. Wann wollen Sie anfangen?</span><input name="start" maxlength="200" placeholder="z. B. Anfang Februar"></label>
     <label>Name *<input name="name" required maxlength="200" autocomplete="name"></label>
-    <label>Firma<input name="firma" maxlength="200" autocomplete="organization"></label>
     <label>E-Mail *<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
     <label>Telefon<input name="telefon" type="tel" maxlength="200" autocomplete="tel"></label>
     <label>Immobilie und Ort<input name="objekt" maxlength="200" placeholder="z. B. Einfamilienhaus, Darmstadt"></label>
-    <label>Interesse<select name="leistung"><option>Noch offen</option><option>Beratung</option><option>Fotos: Essential</option><option>Fotos: Classic</option><option>Fotos: Complete</option><option>Paket Social Listing</option><option>Paket Premium Listing</option><option>Paket Luxury Estate</option><option>Zusatzleistung (Video, Drohne, Homestaging …)</option><option>Makler-Konditionen</option></select></label>
-    <label class="breit">Nachricht *<textarea name="nachricht" required rows="6" maxlength="5000"></textarea></label>
     <label class="falle" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <p class="klein breit">Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>. Das Formular ist eine unverbindliche Anfrage. Für Verbraucher gilt die <a href="/widerruf/">Widerrufsbelehrung</a>.</p>
     <button class="knopf breit" type="submit">Anfrage senden</button>

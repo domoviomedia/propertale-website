@@ -23,6 +23,15 @@ if (!empty($_POST['website'])) {
 $name = feld('name');
 $email = feld('email');
 $nachricht = trim(mb_substr((string)($_POST['nachricht'] ?? ''), 0, 5000));
+// Das Anfrageformular stellt drei Fragen statt eines Nachrichtenfelds.
+if (isset($_POST['aendern'])) {
+    $aendern = trim(mb_substr((string)$_POST['aendern'], 0, 2000));
+    $warum = trim(mb_substr((string)($_POST['warum'] ?? ''), 0, 2000));
+    $start = feld('start');
+    $nachricht = $aendern === '' ? '' : "Was muss sich ändern?\n$aendern\n\n"
+        . "Warum jetzt?\n" . ($warum ?: 'keine Angabe') . "\n\n"
+        . "Wann wollen Sie anfangen?\n" . ($start ?: 'keine Angabe');
+}
 if ($name === '' || $nachricht === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     weiter('/kontakt/?fehler=1#formular');
 }

@@ -92,7 +92,7 @@ def paket_karten(group):
             f'<li class="{"empfohlen" if e.get("empfohlen") else ""}">{abzeichen}<h3>{name}</h3>'
             f'<p class="zusatz">{escape(e["text"])}</p><b class="preis">{price_label(e)}</b>'
             f'<ul class="merkmale">{merkmale}</ul>'
-            f'<a class="knopf" href="/kontakt/?paket={quote(e["title"])}#formular">{name} anfragen</a></li>')
+            f'<a class="knopf" href="/kontakt/?paket={quote(e["title"])}#formular">{name} wählen</a></li>')
     if not karten:
         raise SystemExit(f"Keine Pakete für Gruppe {group}")
     return '<ul class="paketkarten">' + "".join(karten) + "</ul>"
@@ -338,7 +338,11 @@ def page(meta, body):
                     if seite else "")
     # Handy: Anrufen und Anfrage immer erreichbar, außer dort, wo man schon anfragt.
     leiste = ("" if path in ("/kontakt/", "/danke/") else
-              f'<div class="schnellleiste"><a href="tel:{TEL_LINK}">Anrufen</a><a href="/kontakt/">Shooting anfragen</a></div>\n')
+              f'<div class="schnellleiste"><a href="tel:{TEL_LINK}">Anrufen</a><a href="/kontakt/">Zur Anfrage</a></div>\n')
+    # Ruhiger Abschluss; auf Formular- und Danke-Seite ohne Aufforderung.
+    schluss = ('<p>Immobilien sichtbar machen.</p></div>' if path in ("/kontakt/", "/danke/") else
+               '<p class="schluss">Wenn dies das Ergebnis ist, das Sie sich wünschen, fragen Sie hier an.</p></div>'
+               '<a class="knopf" href="/kontakt/#formular">Drei kurze Fragen</a>')
     einwilligung = (f'<script src="/assets/js/einwilligung.js?v={EINWILLIGUNG_VERSION}" data-pixel="{META_PIXEL_ID}" data-google="{GOOGLE_ADS}" data-google-anruf="{GOOGLE_ADS_ANRUF}" defer></script>\n'
                     if META_PIXEL_ID else "")
     cookie_link = '<br><button class="cookie-wahl" type="button">Cookie-Einstellungen</button>' if META_PIXEL_ID else ""
@@ -383,7 +387,7 @@ def page(meta, body):
 {body}
 </main>
 <footer class="fuss">
-  <div class="fuss-gross"><div><span class="etikett">Real Estate Stories</span><p>Immobilien sichtbar machen.</p></div><a class="knopf" href="/kontakt/">Shooting anfragen</a>{BOGEN}</div>
+  <div class="fuss-gross"><div><span class="etikett">Real Estate Stories</span>{schluss}{BOGEN}</div>
   <div class="fuss-spalten">
     <div><a class="marke" href="/" aria-label="Propertale, Startseite">{WORDMARK}</a><p>Immobilienfotografie<br>Rhein-Main-Gebiet</p></div>
     <div><a href="mailto:{MAIL}">{MAIL}</a><br><a href="tel:{TEL_LINK}">{TEL}</a><br><a href="{INSTAGRAM}" rel="noopener">Instagram @propertale.media</a></div>

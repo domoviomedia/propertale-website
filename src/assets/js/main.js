@@ -12,7 +12,10 @@ const auswahl = document.querySelector('select[name="leistung"]');
 if (auswahl) {
   const ziel = wunsch.get("anliegen") === "makler" ? "Makler-Konditionen" : wunsch.get("paket");
   const option = ziel && [...auswahl.options].find((o) => o.text === ziel || o.text.endsWith(" " + ziel));
-  if (option) auswahl.value = option.value;
+  if (option) {
+    auswahl.value = option.value;
+    auswahl.closest("label").hidden = false;
+  }
 }
 
 const fehler = new URLSearchParams(location.search).get("fehler");

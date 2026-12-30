@@ -444,3 +444,50 @@ p { margin: 0 0 1em; }
 .einwilligung button[data-wahl="ja"] { background: var(--tinte); color: var(--papier); }
 .cookie-wahl { padding: 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 @media (max-width: 799px) { body[data-leiste] .einwilligung { bottom: calc(86px + env(safe-area-inset-bottom)); } }
+
+/* Ergebnis und Zahl statt Aufforderung */
+.held-ergebnis { margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--linie); font-size: 1.15rem; line-height: 1.5; }
+.held-ergebnis strong, .held-ergebnis span { display: block; }
+.held-ergebnis strong { font-weight: 500; }
+.held-ergebnis span { color: var(--leise); }
+.ergebnis { display: grid; gap: 34px; align-items: end; }
+.ergebnis h2 { max-width: 12em; }
+.ergebnis p { margin: 0; }
+.ergebnis p b { display: block; font: 200 clamp(5rem, 11vw, 10rem)/.9 var(--anzeige); letter-spacing: -.05em; white-space: nowrap; }
+.ergebnis p span { display: block; margin-top: 18px; color: var(--leise); }
+.fuss-gross p.schluss { max-width: 17em; font-size: clamp(2rem, 3.8vw, 3.8rem); line-height: 1.12; text-wrap: balance; }
+.formular [hidden] { display: none; }
+.formular .frage > span { font: 400 1.3rem/1.3 var(--anzeige); letter-spacing: -.01em; text-transform: none; color: var(--tinte); }
+@media (min-width: 800px) { .ergebnis { grid-template-columns: 1.2fr 1fr; gap: 60px; } }
+.ergebnis p b { margin-left: -.04em; }
+.ergebnis p span { font-size: 1.15rem; }
+
+/* Tablet quer und schmale Fenster: Bild so hoch wie der Text, Schlusssatz mit genug Breite */
+@media (min-width: 800px) and (max-width: 999px) {
+  .start .held { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: stretch; gap: 36px; }
+  .start .held-quadrat { max-width: none; align-self: stretch; display: flex; }
+  .start .held-quadrat img { aspect-ratio: auto; height: 100%; min-height: 480px; object-position: 50% 50%; }
+  .start .held-text h1 { font-size: clamp(3rem, 6.6vw, 4rem); }
+  .start .held-text .kaesten span { padding: 14px 13px; letter-spacing: .2em; }
+  .fuss-gross { padding-right: var(--rand); }
+  .fuss-gross .bogen { display: none; }
+}
+@media (min-width: 800px) and (max-width: 999px) {
+  #nav { gap: 20px; }
+  #nav a { font-size: .72rem; letter-spacing: .18em; }
+  #nav a.anfrage { padding: 11px 18px; }
+  .paketkarten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .paketkarten > li, .pakete .paketkarten > li { padding: 30px 20px 26px; }
+  .paketkarten .merkmale { hyphens: auto; overflow-wrap: break-word; }
+  .paketkarten .preis { font-size: 2.3rem; }
+  .paketkarten .knopf { align-self: stretch; justify-content: center; padding-left: 12px; padding-right: 12px; font-size: .88rem; }
+}
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .start .held-text .kaesten { flex-wrap: nowrap; }
+  .start .held-text .kaesten span { padding: 14px 16px; letter-spacing: .2em; }
+}
+.cookie-wahl { text-align: left; }
+@media (min-width: 800px) and (max-width: 999px) {
+  .paketkarten > li { box-shadow: none; }
+  .paketkarten .knopf { font-size: .8rem; gap: .35em; white-space: nowrap; }
+}
