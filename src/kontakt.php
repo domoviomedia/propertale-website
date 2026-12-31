@@ -23,27 +23,27 @@ if (!empty($_POST['website'])) {
 $name = feld('name');
 $email = feld('email');
 $nachricht = trim(mb_substr((string)($_POST['nachricht'] ?? ''), 0, 5000));
-// Das Anfrageformular stellt drei Fragen statt eines Nachrichtenfelds.
-if (isset($_POST['aendern'])) {
-    $aendern = trim(mb_substr((string)$_POST['aendern'], 0, 2000));
-    $warum = trim(mb_substr((string)($_POST['warum'] ?? ''), 0, 2000));
-    $start = feld('start');
+// Die Anfrage in Schritten schickt drei angeklickte Antworten und einen freiwilligen Kommentar.
+if (isset($_POST['kommentar'])) {
+    $kommentar = trim(mb_substr((string)$_POST['kommentar'], 0, 3000));
+    // Wer über eine Preiskarte kommt, hat statt der ersten Frage schon ein Paket gewählt.
+    $aendern = feld('aendern') ?: feld('leistung');
     $nachricht = $aendern === '' ? '' : "Was muss sich ändern?\n$aendern\n\n"
-        . "Warum jetzt?\n" . ($warum ?: 'keine Angabe') . "\n\n"
-        . "Wann wollen Sie anfangen?\n" . ($start ?: 'keine Angabe');
+        . "Warum jetzt?\n" . (feld('warum') ?: 'keine Angabe') . "\n\n"
+        . "Wann wollen Sie anfangen?\n" . (feld('start') ?: 'keine Angabe') . "\n\n"
+        . "Kommentar:\n" . ($kommentar ?: 'keiner');
 }
 if ($name === '' || $nachricht === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     weiter('/kontakt/?fehler=1#formular');
 }
 
-$text = "Neue Anfrage über propertale.de\n\n"
-    . "Name: $name\n"
-    . 'Firma: ' . feld('firma') . "\n"
-    . "E-Mail: $email\n"
-    . 'Telefon: ' . feld('telefon') . "\n"
-    . 'Immobilie / Ort: ' . feld('objekt') . "\n"
-    . 'Interesse: ' . feld('leistung') . "\n\n"
-    . $nachricht . "\n";
+$text = "Neue Anfrage über propertale.de\n\nName: $name\nE-Mail: $email\n";
+foreach (['Telefon' => 'telefon', 'Firma' => 'firma', 'Immobilie / Ort' => 'objekt', 'Interesse' => 'leistung'] as $titel => $schluessel) {
+    if (feld($schluessel) !== '') {
+        $text .= "$titel: " . feld($schluessel) . "\n";
+    }
+}
+$text .= "\n$nachricht\n";
 
 $betreff = '=?UTF-8?B?' . base64_encode('Anfrage von ' . $name) . '?=';
 $kopf = "From: Propertale Website <" . ABSENDER . ">\r\n"

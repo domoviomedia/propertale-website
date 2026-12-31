@@ -457,7 +457,6 @@ p { margin: 0 0 1em; }
 .ergebnis p span { display: block; margin-top: 18px; color: var(--leise); }
 .fuss-gross p.schluss { max-width: 17em; font-size: clamp(2rem, 3.8vw, 3.8rem); line-height: 1.12; text-wrap: balance; }
 .formular [hidden] { display: none; }
-.formular .frage > span { font: 400 1.3rem/1.3 var(--anzeige); letter-spacing: -.01em; text-transform: none; color: var(--tinte); }
 @media (min-width: 800px) { .ergebnis { grid-template-columns: 1.2fr 1fr; gap: 60px; } }
 .ergebnis p b { margin-left: -.04em; }
 .ergebnis p span { font-size: 1.15rem; }
@@ -490,4 +489,29 @@ p { margin: 0 0 1em; }
 @media (min-width: 800px) and (max-width: 999px) {
   .paketkarten > li { box-shadow: none; }
   .paketkarten .knopf { font-size: .8rem; gap: .35em; white-space: nowrap; }
+}
+
+/* Anfrage in Schritten */
+.stufen { grid-template-columns: 1fr; gap: 26px; }
+.stufen .stand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 44px; margin: 0; font: 400 .95rem var(--anzeige); color: rgba(22,21,15,.7); }
+.stufen .stand[hidden] { display: none; }
+.stufen .balken { flex: 1 0 100%; height: 3px; background: rgba(22,21,15,.15); }
+.stufen .balken i { display: block; height: 100%; width: 0; background: var(--ziegel); transition: width .35s ease; }
+.stufen .zurueck { order: 1; margin-left: auto; min-height: 44px; padding: 0; background: none; border: 0; color: var(--tinte); font: 500 .95rem var(--anzeige); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.stufen .balken { order: 2; }
+.stufen .vorwahl { margin: 0; }
+.stufe { min-width: 0; margin: 0; padding: 0; border: 0; }
+.stufe legend { padding: 0; margin-bottom: 24px; font: 300 clamp(1.7rem, 2.6vw, 2.3rem)/1.15 var(--anzeige); letter-spacing: -.03em; color: var(--tinte); }
+.stufe legend:focus { outline: none; }
+.wahl-liste { display: grid; gap: 12px; }
+.formular .wahl-karte { position: relative; display: flex; align-items: center; min-height: 64px; padding: 14px 20px; border: 1px solid rgba(22,21,15,.3); font: 400 1.12rem/1.35 var(--anzeige); letter-spacing: 0; text-transform: none; color: var(--tinte); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.formular .wahl-karte input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.wahl-karte:has(:checked) { background: var(--ziegel); border-color: var(--ziegel); color: var(--papier); }
+.wahl-karte:has(:focus-visible) { outline: 2px solid var(--tinte); outline-offset: 3px; }
+@media (hover: hover) { .wahl-karte:not(:has(:checked)):hover { border-color: var(--tinte); background: rgba(22,21,15,.05); } }
+.kontakt-felder { display: grid; gap: 24px 32px; }
+.stufen .weiter { justify-self: start; }
+@media (min-width: 800px) {
+  .kontakt-felder { grid-template-columns: 1fr 1fr; }
+  .stufen .stufe:not([hidden]) { min-height: 400px; }
 }

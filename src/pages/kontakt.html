@@ -3,7 +3,7 @@
   <h1><span class="etikett">Immobilien-Shooting anfragen</span>Drei Fragen zu Ihrer Immobilie.</h1>
   {{bogen}}
 </section>
-<section class="block" id="formular" style="padding-top:20px">
+<section class="block" style="padding-top:20px">
   <div class="kontakt-raster">
     <div>
       <span class="etikett">// Direkt</span>
@@ -13,25 +13,42 @@
         <a href="{{instagram}}" rel="noopener">@propertale.media<span>Instagram</span></a>
       </div>
       <div class="blasen" style="margin-top:50px">
-        <div class="blase f">Was passt in die Antworten?</div>
-        <div class="blase a">Ein, zwei Sätze genügen. Sie bekommen ein Angebot.</div>
+        <div class="blase f">Wie lange dauert das?</div>
+        <div class="blase a">Drei Klicks, dann Name und E-Mail. Sie bekommen ein Angebot.</div>
       </div>
     </div>
-    <div class="notiz" style="max-width:none">
+    <div class="notiz" id="formular" style="max-width:none">
       <div class="hd"><span>Anfrage</span><span>Unverbindlich</span></div>
-      <p id="fehler" class="fehler" role="alert" hidden>Bitte füllen Sie Name, E-Mail und die erste Frage aus.</p>
-  <form class="formular" action="/kontakt.php" method="post">
-    <label class="breit wahl" hidden>Ihre Auswahl<select name="leistung"><option>Noch offen</option><option>Beratung</option><option>Fotos: Essential</option><option>Fotos: Classic</option><option>Fotos: Complete</option><option>Paket Social Listing</option><option>Paket Premium Listing</option><option>Paket Luxury Estate</option><option>Zusatzleistung (Video, Drohne, Homestaging …)</option><option>Makler-Konditionen</option></select></label>
-    <label class="breit frage"><span>1. Was muss sich ändern? *</span><textarea name="aendern" required rows="3" maxlength="2000" placeholder="z. B. Die Handyfotos sollen durch gute Bilder ersetzt werden."></textarea></label>
-    <label class="breit frage"><span>2. Warum jetzt?</span><textarea name="warum" rows="2" maxlength="2000" placeholder="z. B. Der Verkauf startet im März."></textarea></label>
-    <label class="breit frage"><span>3. Wann wollen Sie anfangen?</span><input name="start" maxlength="200" placeholder="z. B. Anfang Februar"></label>
-    <label>Name *<input name="name" required maxlength="200" autocomplete="name"></label>
-    <label>E-Mail *<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-    <label>Telefon<input name="telefon" type="tel" maxlength="200" autocomplete="tel"></label>
-    <label>Immobilie und Ort<input name="objekt" maxlength="200" placeholder="z. B. Einfamilienhaus, Darmstadt"></label>
-    <label class="falle" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <p class="klein breit">Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>. Das Formular ist eine unverbindliche Anfrage. Für Verbraucher gilt die <a href="/widerruf/">Widerrufsbelehrung</a>.</p>
-    <button class="knopf breit" type="submit">Anfrage senden</button>
+      <p id="fehler" class="fehler" role="alert" hidden>Bitte beantworten Sie die Fragen und geben Sie Name und E-Mail an.</p>
+  <form class="formular stufen" action="/kontakt.php" method="post">
+    <p class="stand" hidden><button type="button" class="zurueck">Zurück</button><span class="stand-text" aria-live="polite"></span><span class="balken" aria-hidden="true"><i></i></span></p>
+    <p class="vorwahl" hidden>Ihre Auswahl: <b></b></p>
+    <input type="hidden" name="leistung" value="">
+    <fieldset class="stufe" data-stufe="aendern">
+      <legend tabindex="-1">Was muss sich ändern?</legend>
+      <div class="wahl-liste"><label class="wahl-karte"><input type="radio" name="aendern" value="Ich brauche bessere Fotos" required><span>Ich brauche bessere Fotos</span></label><label class="wahl-karte"><input type="radio" name="aendern" value="Ich brauche Fotos, Video und Drohne" required><span>Ich brauche Fotos, Video und Drohne</span></label><label class="wahl-karte"><input type="radio" name="aendern" value="Leere Räume sollen wohnlich wirken" required><span>Leere Räume sollen wohnlich wirken</span></label><label class="wahl-karte"><input type="radio" name="aendern" value="Ich bin unsicher und möchte Beratung" required><span>Ich bin unsicher und möchte Beratung</span></label></div>
+    </fieldset>
+    <fieldset class="stufe" data-stufe="warum">
+      <legend tabindex="-1">Warum jetzt?</legend>
+      <div class="wahl-liste"><label class="wahl-karte"><input type="radio" name="warum" value="Der Verkauf startet bald" required><span>Der Verkauf startet bald</span></label><label class="wahl-karte"><input type="radio" name="warum" value="Die Vermietung startet bald" required><span>Die Vermietung startet bald</span></label><label class="wahl-karte"><input type="radio" name="warum" value="Die Anzeige läuft, aber es melden sich zu wenige" required><span>Die Anzeige läuft, aber es melden sich zu wenige</span></label><label class="wahl-karte"><input type="radio" name="warum" value="Ich bin Makler und suche einen festen Fotografen" required><span>Ich bin Makler und suche einen festen Fotografen</span></label><label class="wahl-karte"><input type="radio" name="warum" value="Aus einem anderen Grund" required><span>Aus einem anderen Grund</span></label></div>
+    </fieldset>
+    <fieldset class="stufe" data-stufe="start">
+      <legend tabindex="-1">Wann wollen Sie anfangen?</legend>
+      <div class="wahl-liste"><label class="wahl-karte"><input type="radio" name="start" value="So bald wie möglich" required><span>So bald wie möglich</span></label><label class="wahl-karte"><input type="radio" name="start" value="In zwei bis vier Wochen" required><span>In zwei bis vier Wochen</span></label><label class="wahl-karte"><input type="radio" name="start" value="Später" required><span>Später</span></label><label class="wahl-karte"><input type="radio" name="start" value="Das steht noch nicht fest" required><span>Das steht noch nicht fest</span></label></div>
+    </fieldset>
+    <fieldset class="stufe" data-stufe="kontakt">
+      <legend tabindex="-1">Wohin darf ich das Angebot schicken?</legend>
+      <div class="kontakt-felder">
+        <label>Name *<input name="name" required maxlength="200" autocomplete="name"></label>
+        <label>E-Mail *<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label class="breit">Telefon (freiwillig)<input name="telefon" type="tel" maxlength="200" autocomplete="tel"></label>
+        <label class="breit">Kommentar (freiwillig)<textarea name="kommentar" rows="3" maxlength="3000" placeholder="z. B. Ort, Größe oder Wunschtermin"></textarea></label>
+        <label class="falle" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="klein breit">Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>. Das Formular ist eine unverbindliche Anfrage. Für Verbraucher gilt die <a href="/widerruf/">Widerrufsbelehrung</a>.</p>
+        <button class="knopf breit" type="submit">Anfrage senden</button>
+      </div>
+    </fieldset>
+    <button type="button" class="knopf weiter" hidden>Weiter</button>
   </form>
     </div>
   </div>

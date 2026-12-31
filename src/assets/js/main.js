@@ -6,16 +6,81 @@ knopf.addEventListener("click", () => {
   knopf.textContent = offen ? "Schließen" : "Menü";
 });
 
-// Anfrageknöpfe der Preiskarten wählen das passende Interesse im Formular vor.
-const wunsch = new URLSearchParams(location.search);
-const auswahl = document.querySelector('select[name="leistung"]');
-if (auswahl) {
-  const ziel = wunsch.get("anliegen") === "makler" ? "Makler-Konditionen" : wunsch.get("paket");
-  const option = ziel && [...auswahl.options].find((o) => o.text === ziel || o.text.endsWith(" " + ziel));
-  if (option) {
-    auswahl.value = option.value;
-    auswahl.closest("label").hidden = false;
+// Anfrage in Schritten: eine Frage pro Ansicht, ein Klick führt weiter. Ohne Skript stehen alle Fragen untereinander.
+const anfrage = document.querySelector(".stufen");
+if (anfrage) {
+  const wunsch = new URLSearchParams(location.search);
+  const waehle = (feld, teil) => {
+    const radio = [...anfrage.elements[feld]].find((r) => r.value.includes(teil));
+    if (radio) radio.checked = true;
+  };
+  // Anfrageknöpfe der Preiskarten beantworten eine Frage schon vorab, sie entfällt dann.
+  const PAKETE = ["Essential", "Classic", "Complete", "Social Listing", "Premium Listing", "Luxury Estate"];
+  const paket = wunsch.get("paket");
+  let entfaellt = "", vorwahl = "";
+  if (wunsch.get("anliegen") === "makler") {
+    entfaellt = "warum"; vorwahl = "Makler-Konditionen"; waehle("warum", "Makler");
+  } else if (paket === "Beratung") {
+    entfaellt = "aendern"; vorwahl = "Beratung"; waehle("aendern", "Beratung");
+  } else if (PAKETE.includes(paket)) {
+    entfaellt = "aendern"; vorwahl = (PAKETE.indexOf(paket) < 3 ? "Fotos " : "Paket ") + paket;
+    anfrage.querySelector('[data-stufe="aendern"]').disabled = true;
   }
+  if (vorwahl) {
+    anfrage.elements.leistung.value = vorwahl;
+    const zeile = anfrage.querySelector(".vorwahl");
+    zeile.querySelector("b").textContent = vorwahl;
+    zeile.hidden = false;
+  }
+
+  const alle = [...anfrage.querySelectorAll(".stufe")];
+  const stufen = alle.filter((s) => s.dataset.stufe !== entfaellt);
+  const letzte = stufen.length - 1;
+  const stand = anfrage.querySelector(".stand");
+  const zurueck = anfrage.querySelector(".zurueck");
+  const weiter = anfrage.querySelector(".weiter");
+  const beantwortet = (s) => !!s.querySelector("input[type=radio]:checked");
+  let jetzt = 0;
+  const zeige = (ziel, fokus) => {
+    // Nie über eine offene Frage hinaus, auch nicht mit der Vorwärts-Taste des Browsers.
+    const offen = stufen.slice(0, letzte).findIndex((s) => !beantwortet(s));
+    jetzt = Math.min(ziel, offen < 0 ? letzte : offen);
+    alle.forEach((s) => { s.hidden = s !== stufen[jetzt]; });
+    zurueck.hidden = jetzt === 0;
+    weiter.hidden = jetzt === letzte || !beantwortet(stufen[jetzt]);
+    stand.querySelector(".stand-text").textContent = `Schritt ${jetzt + 1} von ${stufen.length}`;
+    stand.querySelector("i").style.width = ((jetzt + 1) / stufen.length) * 100 + "%";
+    if (!fokus) return;
+    stufen[jetzt].querySelector("legend").focus({ preventScroll: true });
+    const karte = anfrage.closest(".notiz");
+    const oben = karte.getBoundingClientRect().top;
+    if (oben < 70 || oben > innerHeight * 0.4) karte.scrollIntoView();
+  };
+  const vor = () => {
+    if (jetzt === letzte || !beantwortet(stufen[jetzt])) return;
+    zeige(jetzt + 1, true);
+    history.pushState({ schritt: jetzt }, "");
+  };
+  stand.hidden = false;
+  zeige(0, false);
+  history.scrollRestoration = "manual"; // sonst springt die Seite beim Zurückgehen aus dem Formular
+  history.replaceState({ schritt: 0 }, "");
+  // Zurück-Taste und Wischgeste führen eine Frage zurück statt von der Seite weg.
+  addEventListener("popstate", (e) => zeige(e.state?.schritt ?? 0, true));
+  zurueck.addEventListener("click", () => history.back());
+  weiter.addEventListener("click", vor);
+  // Mit der Maus oder dem Finger geht es sofort weiter, mit den Pfeiltasten erst über „Weiter“ oder Enter.
+  let getippt = false;
+  anfrage.addEventListener("pointerup", (e) => { getippt = !!e.target.closest(".wahl-karte"); });
+  anfrage.addEventListener("click", (e) => {
+    if (!e.target.matches("input[type=radio]")) return;
+    weiter.hidden = false;
+    if (getippt) { getippt = false; setTimeout(vor, 220); }
+  });
+  anfrage.addEventListener("keydown", (e) => {
+    getippt = false;
+    if (e.key === "Enter" && e.target.matches("input[type=radio]")) { e.preventDefault(); vor(); }
+  });
 }
 
 const fehler = new URLSearchParams(location.search).get("fehler");
